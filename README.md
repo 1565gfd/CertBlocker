@@ -66,6 +66,39 @@ SHA-256 релиза **v1.0.3**:
 - [CertBlocker-NoAdmin](https://github.com/1565gfd/CertBlocker-NoAdmin) — для текущего пользователя, без прав администратора.
 - [CertBlocker-Lite](https://github.com/1565gfd/CertBlocker-Lite) — минимальная версия без прав администратора.
 
+## English
+
+A Windows utility that marks a selected certificate as untrusted by adding it to the system **Untrusted Certificates** store (`LocalMachine\Disallowed`). Windows and apps that use the system store (Edge, Chrome, Internet Explorer, .NET) then stop trusting it. Firefox has its own store and is not affected.
+
+### Features
+
+- Block a certificate from a file (`.cer`, `.crt`, `.der`, `.pem`).
+- Search installed certificates and block the selected one.
+- View and unblock previously blocked certificates.
+- Export a certificate to `.cer`.
+
+To unblock manually: `certmgr.msc` → Untrusted Certificates → delete the entry.
+
+### Requirements
+
+- Windows 7–11.
+- .NET Framework 4.x (included in Windows).
+- Administrator rights (writes to the `LocalMachine` store).
+
+### Build
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\build.ps1
+```
+
+### Disclaimer
+
+This software is provided "as is", without warranty. Use it at your own risk and only on devices you own or are authorized to manage. To the extent permitted by law, the author is not liable for users' actions or any resulting damage.
+
+### Отказ от ответственности
+
+Программа предоставляется «как есть», без гарантий. Используйте её на свой риск и только на устройствах, которыми вы владеете или которые вам разрешено администрировать. В пределах, допускаемых законом, автор не несёт ответственности за действия пользователей и возможный ущерб.
+
 ## Лицензия
 
 [MIT](LICENSE)
