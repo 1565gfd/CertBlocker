@@ -1,14 +1,6 @@
 # CertBlocker
 
-Утилита для Windows, помечающая выбранный сертификат недоверенным: добавляет его
-в системное хранилище **Untrusted Certificates** (`LocalMachine\Disallowed`). После
-этого сертификату перестают доверять Windows и приложения, использующие системное
-хранилище — Microsoft Edge, Google Chrome, Internet Explorer, .NET. Firefox имеет
-собственное хранилище и на эту настройку не влияет.
-
-## Description
-CertBlocker is a Windows utility that marks a selected certificate as untrusted by adding it to the system **Untrusted Certificates** store (`LocalMachine\\Disallowed`). Windows and applications that rely on the system certificate store will no longer trust that certificate. Firefox uses its own certificate store and is not affected by this system setting.
-
+Утилита для Windows, которая помечает выбранный сертификат как недоверенный, добавляя его в системное хранилище **Недоверенные сертификаты** (`LocalMachine\\Disallowed`). После этого Windows и приложения, использующие системное хранилище сертификатов, перестают доверять этому сертификату. Firefox использует собственное хранилище сертификатов, поэтому эта настройка на него не влияет.
 
 ![platform](https://img.shields.io/badge/platform-Windows%207–11-0078D6?logo=windows&logoColor=white)
 ![framework](https://img.shields.io/badge/.NET%20Framework-4.x-512BD4)
@@ -20,29 +12,32 @@ CertBlocker is a Windows utility that marks a selected certificate as untrusted 
 ## Возможности
 
 - Блокировка сертификата из файла (`.cer`, `.crt`, `.der`, `.pem`).
-- Поиск установленных корневых сертификатов и блокировка выбранного.
-- Просмотр и разблокировка ранее заблокированных сертификатов.
-- Экспорт сертификата в `.cer`.
+- Поиск установленных корневых сертификатов и блокировка выбранного сертификата.
+- Просмотр ранее заблокированных сертификатов и их разблокировка.
+- Экспорт сертификата в файл `.cer`.
 
 ## Требования
 
 - Windows 7–11.
-- Права администратора (запись в хранилище `LocalMachine`).
+- Права администратора для записи в системное хранилище `LocalMachine`.
 - .NET Framework 4.x (входит в состав Windows).
 
 ## Сборка
 
+Выполните команду в PowerShell из корневой папки проекта:
+
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\build.ps1
+powershell -ExecutionPolicy Bypass -File .\\build.ps1
 ```
 
-Результат — `build\CertBlocker.exe`. Отдельный SDK не требуется: используется
-компилятор `csc.exe` из состава .NET Framework.
+Готовый файл будет создан по пути `build\\CertBlocker.exe`. Отдельная установка SDK не требуется: используется компилятор `csc.exe`, входящий в состав .NET Framework.
 
 ## Проверка целостности
 
+Чтобы вычислить SHA-256 хеш файла, выполните:
+
 ```powershell
-Get-FileHash -Algorithm SHA256 .\CertBlocker.exe
+Get-FileHash -Algorithm SHA256 .\\CertBlocker.exe
 ```
 
 SHA-256 релиза **v1.0.3**:
@@ -53,28 +48,95 @@ SHA-256 релиза **v1.0.3**:
 
 ## Примечания
 
-- Приложение не подписано сертификатом разработчика — при первом запуске возможно
-  предупреждение SmartScreen.
-- Единственное изменение в системе — запись в хранилище `Disallowed`, обратимая
-  кнопкой «Разблокировать».
-- Приложение не использует сеть и не запускает внешних процессов. Защита от подмены
-  DLL; при загрузке файла используется только публичная часть сертификата.
+- Приложение не подписано сертификатом разработчика. При первом запуске Windows SmartScreen может показать предупреждение.
+- Единственное изменение в системе — добавление записи в хранилище `Disallowed`. Его можно отменить кнопкой «Разблокировать».
+- Приложение не использует сетевое подключение и не запускает внешние процессы.
+- Предусмотрена защита от подмены DLL. При загрузке файла используется только открытая (публичная) часть сертификата.
 
-## Разблокировка вручную
+## Ручная разблокировка
 
-`certmgr.msc` → «Сертификаты, к которым нет доверия» → удалить запись.
+Откройте оснастку `certmgr.msc`, перейдите в раздел «Сертификаты, к которым нет доверия» и удалите нужную запись.
 
-## Версии
+## Другие версии
 
-- [CertBlocker](https://github.com/1565gfd/CertBlocker) — для всей системы, требуются права администратора.
-- [CertBlocker-NoAdmin](https://github.com/1565gfd/CertBlocker-NoAdmin) — для текущего пользователя, без прав администратора.
+- [CertBlocker](https://github.com/1565gfd/CertBlocker) — системная версия; требуются права администратора.
+- [CertBlocker-NoAdmin](https://github.com/1565gfd/CertBlocker-NoAdmin) — версия для текущего пользователя; права администратора не требуются.
 - [CertBlocker-Lite](https://github.com/1565gfd/CertBlocker-Lite) — минимальная версия без прав администратора.
 
+## Отказ от ответственности
+
+Программа предоставляется «как есть», без каких-либо явных или подразумеваемых гарантий. Автор не несёт ответственности за действия пользователей при работе с программой, включая её ненадлежащее использование, изменение настроек доверия к сертификатам, перебои в работе служб, проблемы безопасности, потерю данных и любые другие последствия — в максимально допустимой применимым законодательством степени. Пользователь самостоятельно отвечает за понимание принципов работы программы и наличие полномочий на её использование в соответствующих системах. Ничто в этом отказе от ответственности не исключает и не ограничивает ответственность в случаях, когда такое исключение или ограничение запрещено применимым законодательством.
+
+## Лицензия
+
+[MIT](LICENSE)
+
+---
+
+## English version
+
+# CertBlocker
+
+A Windows utility that marks a selected certificate as untrusted by adding it to the system **Untrusted Certificates** store (`LocalMachine\\Disallowed`). Windows and applications that rely on the system certificate store will no longer trust that certificate. Firefox uses its own certificate store and is therefore not affected by this system setting.
+
+## Features
+
+- Block a certificate from a file (`.cer`, `.crt`, `.der`, `.pem`).
+- Find installed root certificates and block a selected certificate.
+- View and unblock previously blocked certificates.
+- Export a certificate to a `.cer` file.
+
+## Requirements
+
+- Windows 7–11.
+- Administrator privileges to write to the `LocalMachine` certificate store.
+- .NET Framework 4.x (included with Windows).
+
+## Build
+
+Run the following command in PowerShell from the project root directory:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\\build.ps1
+```
+
+The output file will be created at `build\\CertBlocker.exe`. A separate SDK installation is not required; the project uses `csc.exe`, which is included with .NET Framework.
+
+## Integrity verification
+
+To calculate the file's SHA-256 hash, run:
+
+```powershell
+Get-FileHash -Algorithm SHA256 .\\CertBlocker.exe
+```
+
+SHA-256 for release **v1.0.3**:
+
+```
+434DCEFD112677ABF40F56250D59C90AAE62E0E38883E8EAA651B5C9090FC8DC
+```
+
+## Notes
+
+- The application is not signed with a developer certificate. Windows SmartScreen may display a warning on first launch.
+- The only system change is an entry in the `Disallowed` store. It can be reversed using the "Unblock" button.
+- The application does not use network connections or launch external processes.
+- DLL hijacking protection is implemented. When a certificate file is loaded, only its public certificate data is used.
+
+## Manual unblocking
+
+Open the `certmgr.msc` management console, navigate to **Untrusted Certificates**, and delete the relevant entry.
+
+## Other editions
+
+- [CertBlocker](https://github.com/1565gfd/CertBlocker) — system-wide edition; administrator privileges are required.
+- [CertBlocker-NoAdmin](https://github.com/1565gfd/CertBlocker-NoAdmin) — current-user edition; administrator privileges are not required.
+- [CertBlocker-Lite](https://github.com/1565gfd/CertBlocker-Lite) — minimal edition without administrator privileges.
 
 ## Disclaimer
 
 This software is provided **"as is"**, without warranty of any kind, express or implied. The author is not responsible for actions taken by users with this software, including improper use, changes to certificate trust settings, service interruptions, security issues, data loss, or other consequences, to the maximum extent permitted by applicable law. Users are responsible for ensuring that they understand the software's operation and have the authority to use it on the systems concerned. Nothing in this disclaimer excludes or limits liability where such exclusion or limitation is prohibited by applicable law.
 
-## Лицензия
+## License
 
 [MIT](LICENSE)
