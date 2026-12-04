@@ -6,8 +6,7 @@
 хранилище — Microsoft Edge, Google Chrome, Internet Explorer, .NET. Firefox имеет
 собственное хранилище и на эту настройку не влияет.
 
-## English description
-
+## Description
 CertBlocker is a Windows utility that marks a selected certificate as untrusted by adding it to the system **Untrusted Certificates** store (`LocalMachine\\Disallowed`). Windows and applications that rely on the system certificate store will no longer trust that certificate. Firefox uses its own certificate store and is not affected by this system setting.
 
 
