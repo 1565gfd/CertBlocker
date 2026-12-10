@@ -97,16 +97,13 @@ A Windows utility that marks a selected certificate as untrusted by adding it to
 
 ## Instructions
 
+The application interface is currently displayed in Russian. Follow these steps using the Russian button and section names shown below.
+
 1. **Launch.** Download the package from Releases and run `CertBlocker.exe` as Administrator.
-2. **Block from a file.** Choose the certificate import option, select a `.cer`, `.crt`, `.der`, or `.pem` file, review the certificate, and confirm.
-3. **Block an installed certificate.** Find it in the root certificate list. Check its name and, if available, its thumbprint before blocking.
-4. **Unblock or export.** Open the blocked certificates list and select the entry to unblock. Use the export option to save the public certificate data as a `.cer` file.
-5. **Scope.** The certificate is added to `LocalMachine\\Disallowed`, affecting the entire computer. Administrator privileges are required.
-
-**Important:** Do not block unknown or system certificates without checking them. This may affect Windows, websites, and applications. Some programs, including Firefox, may use their own certificate stores. Verify the certificate thumbprint and make sure you can restore the original state before making changes.
-
-**Troubleshooting:** Check administrator permissions, the file format and integrity, the selected store, and whether .NET Framework 4.x is available. Restart the application that checks the certificate after making a change.
-
+2. **Find blocked certificates.** In the lower part of the window, locate the section `Заблокированные сертификаты (Untrusted / Disallowed):`.
+3. **Select a certificate.** Click the required certificate in the lower table. Check its name and thumbprint before proceeding.
+4. **Unblock it.** Click the button `Разблокировать выбранный (вернуть доверие)` at the bottom-left of the window. If a confirmation dialog appears, confirm the action.
+5. **Scope.** The certificate is removed from `LocalMachine\\Disallowed`, affecting the entire computer. Administrator privileges are required for this operation.
 ## Requirements
 
 - Windows 7–11.
