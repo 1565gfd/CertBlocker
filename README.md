@@ -21,55 +21,17 @@
 - Просмотр ранее заблокированных сертификатов и их разблокировка.
 - Экспорт сертификата в файл `.cer`.
 
-## Подробная инструкция по использованию
+## Инструкция
 
-### 1. Подготовка и запуск
-1. Скачайте исполняемый файл из раздела Releases этого репозитория. По возможности сверяйте SHA-256 с хешем, опубликованным именно для выбранного файла и релиза.
-2. Убедитесь, что используете доверенный источник файла. Не запускайте неизвестные сборки с непроверенных сайтов.
-3. Запустите `CertBlocker.exe` от имени администратора. Это необходимо для изменения системного хранилища сертификатов.
-4. Если Windows показывает предупреждение SmartScreen, сначала проверьте происхождение файла и его хеш. Не обходите предупреждение, если подлинность файла не подтверждена.
+1. **Запуск.** Скачайте сборку из Releases и запустите `CertBlocker.exe` от имени администратора.
+2. **Блокировка из файла.** Выберите функцию добавления сертификата, укажите файл `.cer`, `.crt`, `.der` или `.pem`, проверьте сертификат и подтвердите действие.
+3. **Блокировка установленного сертификата.** Найдите его в списке корневых сертификатов. Сверьте имя и, если доступно, отпечаток (thumbprint), затем выполните блокировку.
+4. **Разблокировка и экспорт.** Откройте список заблокированных сертификатов. Выберите нужную запись для разблокировки. Для сохранения открытой части сертификата используйте экспорт в `.cer`.
+5. **Область действия.** Запись добавляется в `LocalMachine\Disallowed` и влияет на компьютер в целом. Для операции нужны права администратора.
 
-### 2. Выбор языка
-Интерфейс доступен на русском и английском языках. Язык можно переключить в списке выбора в верхней части окна. Также поддерживаются параметры запуска `--lang=ru` и `--lang=en`. Выбор языка не сохраняется между запусками.
+**Важно:** не блокируйте неизвестные или системные сертификаты без проверки — это может нарушить работу Windows, сайтов и приложений. Некоторые программы, включая Firefox, могут использовать собственное хранилище. Перед изменениями проверьте отпечаток сертификата и убедитесь, что можете восстановить исходное состояние.
 
-### 3. Блокировка сертификата из файла
-1. Подготовьте файл сертификата в формате `.cer`, `.crt`, `.der` или `.pem`.
-2. В программе выберите действие добавления/блокировки сертификата из файла.
-3. Укажите нужный файл и внимательно проверьте сведения о сертификате, если они отображаются.
-4. Подтвердите операцию только в том случае, если уверены, что выбран именно тот сертификат.
-5. Программа добавит сертификат в системное хранилище `LocalMachine\Disallowed`. Это изменение затрагивает компьютер в целом, а не только текущую учётную запись.
-
-### 4. Поиск и блокировка установленного сертификата
-1. Откройте список установленных корневых сертификатов в программе.
-2. Найдите нужную запись и проверьте её имя, издателя и другие доступные сведения.
-3. Не ориентируйтесь только на похожее имя: при наличии возможности сравните отпечаток (thumbprint) с данными из надёжного источника.
-4. Выберите сертификат и выполните блокировку.
-5. Учитывайте, что блокировка системного сертификата может повлиять на Windows, браузеры и приложения, использующие системное хранилище.
-
-### 5. Просмотр и разблокировка
-1. Откройте список ранее заблокированных сертификатов.
-2. Найдите нужную запись и проверьте её отпечаток и остальные доступные сведения.
-3. Выберите именно ту запись, которую требуется восстановить.
-4. Выполните разблокировку и подтвердите действие, если программа запросит подтверждение.
-5. После операции проверьте, что сертификат больше не отображается в списке заблокированных.
-
-### 6. Экспорт сертификата
-Выберите сертификат и используйте функцию экспорта в файл `.cer`. Экспорт сохраняет открытую часть сертификата и не предназначен для экспорта закрытого ключа.
-
-### 7. Важные ограничения и безопасность
-- Эта версия изменяет хранилище компьютера `LocalMachine`; для операции нужны административные права.
-- Изменение влияет на всех пользователей компьютера и приложения, которые используют системное хранилище.
-- Firefox может использовать собственное хранилище сертификатов, поэтому системная блокировка не обязательно повлияет на него.
-- Не блокируйте корневые сертификаты Windows, организаций, антивирусов или корпоративной инфраструктуры без понимания последствий.
-- Перед изменениями убедитесь, что у вас есть разрешение администратора системы и способ восстановить исходное состояние.
-- Программа не заменяет антивирус, средство аудита PKI или инструмент управления корпоративными политиками.
-
-### 8. Если возникла проблема
-- **Недостаточно прав:** запустите программу от имени администратора.
-- **Файл не открывается:** проверьте формат и целостность файла сертификата.
-- **Сертификат не найден:** убедитесь, что он установлен в просматриваемом хранилище и что выбран правильный контекст.
-- **Изменение не заметно в приложении:** приложение может использовать собственное хранилище или кэш; перезапустите его и проверьте используемое им хранилище.
-- **Не удаётся запустить EXE:** проверьте совместимость Windows, наличие .NET Framework 4.x и системные политики запуска приложений.
+**Если что-то не работает:** проверьте права администратора, формат и целостность файла, выбранное хранилище и наличие .NET Framework 4.x. После изменения перезапустите приложение, которое проверяет сертификат.
 
 ## Требования
 
@@ -134,6 +96,9 @@ Get-FileHash -Algorithm SHA256 .\\CertBlocker.exe
 
 ## English version
 
+> **Unofficial English documentation / Неофициальная английская документация.** The English version has not been officially released. / Англоязычная версия ещё не выпущена официально.
+
+
 # CertBlocker
 
 A Windows utility that marks a selected certificate as untrusted by adding it to the system **Untrusted Certificates** store (`LocalMachine\\Disallowed`). Windows and applications that rely on the system certificate store will no longer trust that certificate. Firefox uses its own certificate store and is therefore not affected by this system setting.
@@ -148,55 +113,17 @@ A Windows utility that marks a selected certificate as untrusted by adding it to
 - View and unblock previously blocked certificates.
 - Export a certificate to a `.cer` file.
 
-## Detailed Usage Guide
+## Usage
 
-### 1. Preparation and launch
-1. Download the executable from this repository's Releases page. If a SHA-256 checksum is published, compare it with the checksum for the exact file and release you downloaded.
-2. Make sure the file comes from a trusted source. Do not run unknown builds obtained from unverified websites.
-3. Run `CertBlocker.exe` as Administrator. Administrator privileges are required to modify the system certificate store.
-4. If Windows SmartScreen displays a warning, verify the file's origin and checksum first. Do not bypass the warning unless the file's authenticity has been established.
+1. **Launch.** Download the build from Releases and run `CertBlocker.exe` as Administrator.
+2. **Block from a file.** Choose the certificate import/block action, select a `.cer`, `.crt`, `.der`, or `.pem` file, verify it, and confirm.
+3. **Block an installed certificate.** Find it in the root certificate list. Check its name and, where available, its thumbprint before blocking.
+4. **Unblock or export.** Open the blocked certificates list and unblock the intended entry. Use the export option to save the public certificate data as `.cer`.
+5. **Scope.** The certificate is added to `LocalMachine\Disallowed`, affecting the whole computer. Administrator privileges are required.
 
-### 2. Interface language
-The interface is available in Russian and English. Use the language selector near the top of the window to switch languages. The `--lang=ru` and `--lang=en` launch parameters are also supported. The selection is not saved between launches.
+**Safety:** Do not block unknown or system certificates without checking them. This may disrupt Windows, websites, or applications. Some programs, including Firefox, may use a separate certificate store. Verify the thumbprint and make sure you can restore the original state before making changes.
 
-### 3. Block a certificate from a file
-1. Prepare a certificate file in `.cer`, `.crt`, `.der`, or `.pem` format.
-2. Choose the action for adding/blocking a certificate from a file.
-3. Select the file and review the certificate details shown by the application, if available.
-4. Confirm the operation only after verifying that the selected certificate is the intended one.
-5. The certificate will be added to the system `LocalMachine\Disallowed` store. This affects the computer as a whole, not just the current account.
-
-### 4. Find and block an installed certificate
-1. Open the list of installed root certificates in the application.
-2. Locate the intended entry and review its name, issuer, and other available details.
-3. Do not rely on the display name alone. Where possible, compare the thumbprint with information from a trusted source.
-4. Select the certificate and invoke the blocking action.
-5. Blocking a system certificate may affect Windows and applications that rely on the system certificate store.
-
-### 5. Review and unblock certificates
-1. Open the list of previously blocked certificates.
-2. Locate the intended entry and verify its thumbprint and other available details.
-3. Select only the certificate you intend to restore.
-4. Use the unblock action and confirm it if the application asks for confirmation.
-5. Verify that the certificate is no longer listed as blocked.
-
-### 6. Export a certificate
-Select a certificate and use the export function to save it as a `.cer` file. Export saves the public certificate data; it is not an export of the private key.
-
-### 7. Important limitations and safety
-- This edition modifies the computer-wide `LocalMachine` store and therefore requires administrator privileges.
-- The change affects all users of the computer and applications that use the system certificate store.
-- Firefox may use its own certificate store, so a system-level block may not affect it.
-- Do not block Windows, organizational, antivirus, or enterprise root certificates unless you understand the consequences.
-- Make sure you are authorized to administer the computer and have a recovery plan before changing certificate trust.
-- This application is not a replacement for antivirus software, PKI auditing, or enterprise policy management.
-
-### 8. Troubleshooting
-- **Access denied:** run the application as Administrator.
-- **The file cannot be opened:** verify the certificate format and file integrity.
-- **The certificate is not listed:** make sure it is installed in the store being viewed and that the correct context is selected.
-- **An application appears unaffected:** it may use a separate certificate store or cache. Restart it and verify which store it uses.
-- **The EXE will not start:** check Windows compatibility, .NET Framework 4.x availability, and application execution policies.
+**Troubleshooting:** Check administrator permissions, file format and integrity, the selected store, and .NET Framework 4.x. Restart the application that checks the certificate after making a change.
 
 ## Requirements
 
