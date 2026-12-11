@@ -135,9 +135,22 @@ Get-FileHash -Algorithm SHA256 .\\CertBlocker.exe
 
 The hash published in the original repository belongs to the official **v1.0.3** release and does not match this modified build.
 
+## Safety warning
+
+Blocking an unknown, system, corporate, antivirus, or otherwise important certificate can disrupt Windows, applications, websites, and secure connections. Verify the certificate's purpose and thumbprint before making changes, and only modify stores you are authorized to manage.
+
+## Troubleshooting
+
+- **Access denied:** close the application and run it as Administrator.
+- **Certificate already blocked:** do not add it again; check the blocked-certificates list.
+- **Certificate is missing from the list:** refresh the list and compare the thumbprint, not only the name.
+- **A file cannot be opened:** verify that it is a valid certificate in a supported format.
+- **An application still behaves the same way:** restart it. Some applications, including Firefox, use their own certificate stores and may not follow the Windows system store.
+- **The problem remains after unblocking:** check the certificate's validity period, chain, and other trust policies. Removing the Disallowed entry does not fix other certificate problems.
+
 ## Notes
 
-- The application is not signed with a developer certificate. Windows SmartScreen may display a warning on first launch.
+- The application is not signed with a developer certificate. Windows SmartScreen may display a warning on first launch. Do not bypass it automatically: first verify that the file came from the official repository and that its origin is trustworthy.
 - The only system change is an entry in the `Disallowed` store. It can be reverted with the **Unblock** button.
 - The application does not use network connections or launch external processes.
 - DLL hijacking protection is implemented. When loading a file, only the public part of the certificate is used.
