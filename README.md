@@ -75,7 +75,6 @@ Get-FileHash -Algorithm SHA256 .\\CertBlocker.exe
 
 ## Другие версии
 
-- [CertBlocker](https://github.com/1565gfd/CertBlocker) — системная версия; требуются права администратора.
 - [CertBlocker-NoAdmin](https://github.com/1565gfd/CertBlocker-NoAdmin) — версия для текущего пользователя; права администратора не требуются.
 - [CertBlocker-Lite](https://github.com/1565gfd/CertBlocker-Lite) — минимальная версия без прав администратора.
 
@@ -161,7 +160,6 @@ Open the `certmgr.msc` console, go to **Untrusted Certificates**, and delete the
 
 ## Other editions
 
-- [CertBlocker](https://github.com/1565gfd/CertBlocker) — system-wide edition; administrator privileges are required.
 - [CertBlocker-NoAdmin](https://github.com/1565gfd/CertBlocker-NoAdmin) — current-user edition; administrator privileges are not required.
 - [CertBlocker-Lite](https://github.com/1565gfd/CertBlocker-Lite) — minimal edition without administrator privileges.
 
